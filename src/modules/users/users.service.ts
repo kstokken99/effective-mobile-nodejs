@@ -1,8 +1,8 @@
-import { db } from '../../db/connection'
-import { users } from '../../db/schema'
+import { db } from '@/db/connection'
+import { users } from '@/db/schema'
 import { eq, sql } from 'drizzle-orm'
-import { NotFoundError, ForbiddenError } from '../../shared/errors'
-import type { PublicUser } from '../../shared/types'
+import { NotFoundError, ForbiddenError } from '@/shared/errors'
+import type { PublicUser } from '@/shared/types'
 
 function toPublic(user: typeof users.$inferSelect): PublicUser {
   const { passwordHash: _passwordHash, ...publicUser } = user

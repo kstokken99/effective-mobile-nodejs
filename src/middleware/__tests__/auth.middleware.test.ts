@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import type { Request, Response, NextFunction } from 'express'
-import { authenticate, requireAdmin } from '../auth.middleware'
-import * as jwt from '../../shared/utils/jwt'
-import type { JwtPayload } from '../../shared/types'
+import { authenticate, requireAdmin } from '@/middleware/auth.middleware'
+import * as jwt from '@/shared/utils/jwt'
+import type { JwtPayload } from '@/shared/types'
 
 function createMockReqRes() {
   const req = { headers: {}, user: undefined } as unknown as Request

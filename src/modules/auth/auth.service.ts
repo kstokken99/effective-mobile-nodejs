@@ -1,10 +1,10 @@
-import { db } from '../../db/connection'
-import { users } from '../../db/schema'
+import { db } from '@/db/connection'
+import { users } from '@/db/schema'
 import { eq } from 'drizzle-orm'
-import { hashPassword, verifyPassword } from '../../shared/utils/password'
-import { signToken } from '../../shared/utils/jwt'
-import { ConflictError, UnauthorizedError } from '../../shared/errors'
-import type { AuthUser, JwtPayload } from '../../shared/types'
+import { hashPassword, verifyPassword } from '@/shared/utils/password'
+import { signToken } from '@/shared/utils/jwt'
+import { ConflictError, UnauthorizedError } from '@/shared/errors'
+import type { AuthUser, JwtPayload } from '@/shared/types'
 
 function toAuthUser(user: typeof users.$inferSelect): AuthUser {
   return {

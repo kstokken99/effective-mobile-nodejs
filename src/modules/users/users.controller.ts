@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { getById, list, blockUser, updateUser } from './users.service'
+import { getById, list, blockUser, updateUser } from '@/modules/users/users.service'
 
 function assertUser(user: Express.Request['user']): asserts user is NonNullable<typeof user> {
   if (!user) {

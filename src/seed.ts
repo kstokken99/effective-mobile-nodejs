@@ -1,7 +1,7 @@
-import { db } from './db/connection'
-import { users } from './db/schema'
+import { db } from '@/db/connection'
+import { users } from '@/db/schema'
 import { eq } from 'drizzle-orm'
-import { hashPassword } from './shared/utils/password'
+import { hashPassword } from '@/shared/utils/password'
 
 async function seed() {
   const existingAdmin = db.select().from(users).where(eq(users.email, 'admin@example.com')).get()

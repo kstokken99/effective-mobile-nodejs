@@ -34,15 +34,15 @@ const updateChain = vi.hoisted(() => {
   }
 })
 
-vi.mock('../../../db/connection', () => ({
+vi.mock('@/db/connection', () => ({
   db: {
     select: vi.fn(() => queryChain),
     update: vi.fn(() => updateChain),
   },
 }))
 
-import * as usersService from '../users.service'
-import { NotFoundError, ForbiddenError } from '../../../shared/errors'
+import * as usersService from '@/modules/users/users.service'
+import { NotFoundError, ForbiddenError } from '@/shared/errors'
 
 function mockUser(overrides: Record<string, unknown> = {}) {
   return {

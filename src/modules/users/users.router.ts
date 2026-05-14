@@ -1,14 +1,14 @@
 import { Router } from 'express'
-import { authenticate, requireAdmin } from '../../middleware/auth.middleware'
-import { validate } from '../../middleware/validate.middleware'
-import { userIdParamsSchema, updateUserSchema } from './users.validation'
-import { paginationSchema } from '../../shared/utils/validation'
+import { authenticate, requireAdmin } from '@/middleware/auth.middleware'
+import { validate } from '@/middleware/validate.middleware'
+import { userIdParamsSchema, updateUserSchema } from '@/modules/users/users.validation'
+import { paginationSchema } from '@/shared/utils/validation'
 import {
   getUserHandler,
   listUsersHandler,
   blockUserHandler,
   updateUserHandler,
-} from './users.controller'
+} from '@/modules/users/users.controller'
 
 export const usersRouter = Router()
 

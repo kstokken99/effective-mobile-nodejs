@@ -32,20 +32,20 @@ const insertChain = vi.hoisted(() => {
   }
 })
 
-vi.mock('../../../db/connection', () => ({
+vi.mock('@/db/connection', () => ({
   db: {
     select: vi.fn(() => queryChain),
     insert: vi.fn(() => insertChain),
   },
 }))
 
-vi.mock('../../../shared/utils/password', () => ({
+vi.mock('@/shared/utils/password', () => ({
   hashPassword: vi.fn((pw: string) => Promise.resolve(`hashed_${pw}`)),
   verifyPassword: vi.fn(),
 }))
 
-import * as authService from '../auth.service'
-import { ConflictError, UnauthorizedError } from '../../../shared/errors'
+import * as authService from '@/modules/auth/auth.service'
+import { ConflictError, UnauthorizedError } from '@/shared/errors'
 
 describe('auth service', () => {
   beforeEach(() => {
@@ -127,7 +127,7 @@ describe('auth service', () => {
         isActive: true,
       })
 
-      const { verifyPassword } = await import('../../../shared/utils/password')
+      const { verifyPassword } = await import('@/shared/utils/password')
       vi.mocked(verifyPassword).mockResolvedValue(false)
 
       await expect(
@@ -148,7 +148,7 @@ describe('auth service', () => {
         updatedAt: '2026-01-01T00:00:00.000Z',
       })
 
-      const { verifyPassword } = await import('../../../shared/utils/password')
+      const { verifyPassword } = await import('@/shared/utils/password')
       vi.mocked(verifyPassword).mockResolvedValue(true)
 
       const result = await authService.login({

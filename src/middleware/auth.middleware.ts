@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { verifyToken } from '../shared/utils/jwt'
-import { UnauthorizedError, ForbiddenError } from '../shared/errors'
-import type { JwtPayload } from '../shared/types'
+import { verifyToken } from '@/shared/utils/jwt'
+import { UnauthorizedError, ForbiddenError } from '@/shared/errors'
+import type { JwtPayload } from '@/shared/types'
 
 declare global {
   namespace Express {

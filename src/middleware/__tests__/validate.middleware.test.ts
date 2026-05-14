@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '../validate.middleware'
+import { validate } from '@/middleware/validate.middleware'
 import { z } from 'zod'
 
 const testSchema = z.object({

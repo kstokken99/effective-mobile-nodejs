@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
-import { config } from '../../config'
-import type { JwtPayload } from '../types'
+import { config } from '@/config'
+import type { JwtPayload } from '@/shared/types'
 
 export function signToken(payload: JwtPayload): string {
   return jwt.sign(payload, config.jwt.secret, {

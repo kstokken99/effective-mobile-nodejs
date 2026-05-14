@@ -1,6 +1,6 @@
 import express from 'express'
-import { config } from './config'
-import { appRouter } from './app'
+import { config } from '@/config'
+import { appRouter } from '@/app'
 
 const app = express()
 

@@ -1,7 +1,7 @@
 import { Router } from 'express'
-import { errorHandler } from './middleware/error.middleware'
-import { authRouter } from './modules/auth/auth.router'
-import { usersRouter } from './modules/users/users.router'
+import { errorHandler } from '@/middleware/error.middleware'
+import { authRouter } from '@/modules/auth/auth.router'
+import { usersRouter } from '@/modules/users/users.router'
 
 const router = Router()
 
