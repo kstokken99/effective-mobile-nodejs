@@ -1,10 +1,10 @@
-import { db } from '../../db/connection';
-import { users } from '../../db/schema';
-import { eq } from 'drizzle-orm';
-import { hashPassword, verifyPassword } from '../../shared/utils/password';
-import { signToken } from '../../shared/utils/jwt';
-import { ConflictError, UnauthorizedError } from '../../shared/errors';
-import type { AuthUser, JwtPayload } from '../../shared/types';
+import { db } from '../../db/connection'
+import { users } from '../../db/schema'
+import { eq } from 'drizzle-orm'
+import { hashPassword, verifyPassword } from '../../shared/utils/password'
+import { signToken } from '../../shared/utils/jwt'
+import { ConflictError, UnauthorizedError } from '../../shared/errors'
+import type { AuthUser, JwtPayload } from '../../shared/types'
 
 function toAuthUser(user: typeof users.$inferSelect): AuthUser {
   return {
@@ -12,22 +12,22 @@ function toAuthUser(user: typeof users.$inferSelect): AuthUser {
     email: user.email,
     role: user.role,
     isActive: user.isActive,
-  };
+  }
 }
 
 export async function register(params: {
-  fullName: string;
-  birthDate: string;
-  email: string;
-  password: string;
+  fullName: string
+  birthDate: string
+  email: string
+  password: string
 }): Promise<{ user: AuthUser; token: string }> {
-  const existing = db.select().from(users).where(eq(users.email, params.email)).get();
+  const existing = db.select().from(users).where(eq(users.email, params.email)).get()
 
   if (existing) {
-    throw new ConflictError('User with this email already exists');
+    throw new ConflictError('User with this email already exists')
   }
 
-  const passwordHash = await hashPassword(params.password);
+  const passwordHash = await hashPassword(params.password)
 
   const inserted = db
     .insert(users)
@@ -38,45 +38,45 @@ export async function register(params: {
       passwordHash,
     })
     .returning()
-    .get();
+    .get()
 
-  const user = toAuthUser(inserted);
+  const user = toAuthUser(inserted)
   const payload: JwtPayload = {
     userId: user.id,
     email: user.email,
     role: user.role,
-  };
-  const token = signToken(payload);
+  }
+  const token = signToken(payload)
 
-  return { user, token };
+  return { user, token }
 }
 
 export async function login(params: {
-  email: string;
-  password: string;
+  email: string
+  password: string
 }): Promise<{ user: AuthUser; token: string }> {
-  const user = db.select().from(users).where(eq(users.email, params.email)).get();
+  const user = db.select().from(users).where(eq(users.email, params.email)).get()
 
   if (!user) {
-    throw new UnauthorizedError('Invalid email or password');
+    throw new UnauthorizedError('Invalid email or password')
   }
 
   if (!user.isActive) {
-    throw new UnauthorizedError('Account is blocked');
+    throw new UnauthorizedError('Account is blocked')
   }
 
-  const isValid = await verifyPassword(params.password, user.passwordHash);
+  const isValid = await verifyPassword(params.password, user.passwordHash)
   if (!isValid) {
-    throw new UnauthorizedError('Invalid email or password');
+    throw new UnauthorizedError('Invalid email or password')
   }
 
-  const authUser = toAuthUser(user);
+  const authUser = toAuthUser(user)
   const payload: JwtPayload = {
     userId: authUser.id,
     email: authUser.email,
     role: authUser.role,
-  };
-  const token = signToken(payload);
+  }
+  const token = signToken(payload)
 
-  return { user: authUser, token };
+  return { user: authUser, token }
 }

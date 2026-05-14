@@ -1,5 +1,5 @@
-import type { Request, Response, NextFunction } from 'express';
-import { AppError } from '../shared/errors';
+import type { Request, Response, NextFunction } from 'express'
+import { AppError } from '../shared/errors'
 
 export function errorHandler(err: Error, _req: Request, res: Response, _next: NextFunction): void {
   if (err instanceof AppError) {
@@ -8,15 +8,15 @@ export function errorHandler(err: Error, _req: Request, res: Response, _next: Ne
         message: err.message,
         status: err.statusCode,
       },
-    });
-    return;
+    })
+    return
   }
 
-  console.error('Unhandled error:', err);
+  console.error('Unhandled error:', err)
   res.status(500).json({
     error: {
       message: 'Internal server error',
       status: 500,
     },
-  });
+  })
 }
